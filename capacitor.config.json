@@ -1,0 +1,12 @@
+{
+  "appId": "com.neobay.game",
+  "appName": "NEO BAY",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#0a0e14"
+  }
+}
