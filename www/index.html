@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e14">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>NEO BAY — Open World</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
+</script>
+</head>
+<body>
+
+<div id="loading">
+  <h1>NEO BAY</h1>
+  <div class="sub">OPEN WORLD EXPERIENCE</div>
+  <div id="loadbar"><div></div></div>
+</div>
+
+<div id="menu" class="hidden">
+  <h1>NEO BAY</h1>
+  <div class="tag">ขับรถ · เนื้อเรื่อง · เมืองกลางคืนและกลางวัน</div>
+  <div class="mbtn primary" id="btn-play">เริ่มเกมใหม่</div>
+  <div class="mbtn" id="btn-settings">ตั้งค่า</div>
+</div>
+
+<div id="settings" class="hidden">
+  <div class="panel">
+    <h2>⚙ ตั้งค่าเกม</h2>
+    <div class="srow"><label>คุณภาพกราฟิก</label><div class="seg" id="seg-quality"><button data-v="0">ต่ำ</button><button data-v="1" class="on">กลาง</button><button data-v="2">สูง</button></div></div>
+    <div class="srow"><label>เงา (Shadows)</label><div class="seg" id="seg-shadow"><button data-v="0">ปิด</button><button data-v="1" class="on">เปิด</button></div></div>
+    <div class="srow"><label>เวลาในเกม</label><div style="display:flex;align-items:center;gap:10px"><input type="range" id="rng-time" min="0" max="24" step="0.25" value="19"><span class="val" id="lbl-time">19:00</span></div></div>
+    <div class="srow"><label>วงจรกลางวัน-กลางคืนอัตโนมัติ</label><div class="seg" id="seg-cycle"><button data-v="0">ปิด</button><button data-v="1" class="on">เปิด</button></div></div>
+    <div class="srow"><label>ความหนาแน่นรถในเมือง</label><div style="display:flex;align-items:center;gap:10px"><input type="range" id="rng-traffic" min="0" max="1" step="0.1" value="0.6"><span class="val" id="lbl-traffic">60%</span></div></div>
+    <div class="srow"><label>มุมมองกล้อง (FOV)</label><div style="display:flex;align-items:center;gap:10px"><input type="range" id="rng-fov" min="50" max="95" step="1" value="70"><span class="val" id="lbl-fov">70°</span></div></div>
+    <div class="srow"><label>มินิแมพ</label><div class="seg" id="seg-map"><button data-v="0">ปิด</button><button data-v="1" class="on">เปิด</button></div></div>
+    <div class="srow"><label>เสียงเครื่องยนต์</label><div class="seg" id="seg-sound"><button data-v="0">ปิด</button><button data-v="1" class="on">เปิด</button></div></div>
+    <div class="close"><div class="mbtn" id="btn-close-set">กลับ</div></div>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="topright">
+    <div class="stat">เงิน: <b id="money">$0</b></div>
+    <div class="stat">สุขภาพ: <b id="hp">100</b></div>
+    <div id="clock">19:00 · NEO BAY</div>
+  </div>
+  <div id="speedo"><canvas id="speedocv" width="340" height="340"></canvas></div>
+  <div id="missionbox"><div class="mtitle" id="mtitle"></div><div class="mdesc" id="mdesc"></div><div id="objdist"></div></div>
+  <div id="minimap-wrap"><canvas id="minimap" width="380" height="380"></canvas></div>
+  <div id="dialog" class="hidden"><div class="who" id="dwho"></div><div id="dtext"></div><div class="hint">แตะเพื่อไปต่อ ▸</div></div>
+  <div id="toast"></div>
+  <div id="bigtitle"><div class="t1" id="bt1"></div><div class="t2" id="bt2"></div></div>
+  <div id="damage"></div>
+  <div id="hint" class="hidden"></div>
+  <div id="touch-ui">
+    <div id="joy-base"><div id="joy-knob"></div></div>
+    <div id="tbtns">
+      <div class="tbtn" id="t-gas">GAS</div>
+      <div class="tbtn" id="t-brake">BRAKE</div>
+      <div class="tbtn" id="t-action">E</div>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
