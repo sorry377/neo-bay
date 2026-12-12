@@ -1,0 +1,18 @@
+{
+  "name": "NEO BAY — Open World",
+  "short_name": "NEO BAY",
+  "description": "เกมขับรถ open world สไตล์ GTA ในเมือง NEO BAY",
+  "start_url": "./index.html",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0a0e14",
+  "theme_color": "#0a0e14",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

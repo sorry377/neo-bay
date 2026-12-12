@@ -1,0 +1,17 @@
+{
+  "name": "neo-bay-game",
+  "version": "1.0.0",
+  "description": "NEO BAY — Open-world driving game (Three.js + Capacitor Android)",
+  "scripts": {
+    "check": "node --check www/js/game.js",
+    "serve": "npx serve www",
+    "android": "npx cap add android && npx cap sync android && npx cap open android"
+  },
+  "devDependencies": {
+    "@capacitor/core": "^6",
+    "@capacitor/cli": "^6",
+    "@capacitor/android": "^6",
+    "sharp": "^0.33"
+  },
+  "license": "MIT"
+}
